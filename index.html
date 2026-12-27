@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Для тебя 🌹</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;overflow:hidden;
+background:radial-gradient(circle,#401323 0%,#160811 55%,#070308 100%);
+font-family:Georgia,serif;color:#ffd2df}
+.scene{text-align:center;padding:20px}
+h1{font-weight:normal;letter-spacing:5px;font-size:clamp(22px,5vw,34px);
+text-shadow:0 0 18px #ff315f;animation:fade 2s both}
+svg{width:min(88vw,430px);height:auto;overflow:visible;
+filter:drop-shadow(0 0 22px #ff174955)}
+.petals{transform-origin:200px 210px;animation:bloom 3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bloom{0%{transform:scale(.05) rotate(-18deg);opacity:0}
+70%{transform:scale(1.08) rotate(3deg)}100%{transform:scale(1);opacity:1}}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.glow{animation:pulse 2s infinite alternate}
+@keyframes pulse{from{opacity:.35}to{opacity:1}}
+p{font-style:italic;font-size:20px;letter-spacing:2px;animation:fade 3s both}
+.spark{position:fixed;color:#ff9ab5;pointer-events:none;animation:float 5s linear infinite;opacity:0}
+@keyframes float{0%{transform:translateY(30px) scale(.5);opacity:0}
+20%{opacity:.8}100%{transform:translateY(-110vh) scale(1.2);opacity:0}}
+</style>
+</head>
+<body>
+<div class="scene">
+<h1>FOR YOU</h1>
+<svg viewBox="0 0 400 500" role="img" aria-label="Красная роза">
+<defs>
+<radialGradient id="red"><stop stop-color="#ff9bb2"/><stop offset=".58" stop-color="#ed164e"/><stop offset="1" stop-color="#65001d"/></radialGradient>
+<linearGradient id="stem"><stop stop-color="#164d28"/><stop offset="1" stop-color="#78bb55"/></linearGradient>
+</defs>
+<path d="M200 225 Q190 350 205 455" fill="none" stroke="url(#stem)" stroke-width="9" stroke-linecap="round"/>
+<path d="M198 350 Q115 285 92 340 Q135 385 198 350" fill="#277c3b" stroke="#76b64d" stroke-width="2"/>
+<path d="M201 395 Q270 330 310 365 Q278 414 201 395" fill="#277c3b" stroke="#76b64d" stroke-width="2"/>
+<g class="petals">
+<path d="M200 210 C90 170 120 65 200 95 C280 65 310 170 200 210" fill="url(#red)"/>
+<path d="M200 210 C70 225 95 105 170 120 C220 55 300 120 200 210" fill="#c90038"/>
+<path d="M200 210 C330 225 305 105 230 120 C180 55 100 120 200 210" fill="#f32257"/>
+<path d="M200 210 C120 150 155 85 200 125 C245 85 280 150 200 210" fill="#ff557b"/>
+<path d="M200 210 C145 180 170 120 200 150 C230 120 255 180 200 210" fill="#a90031"/>
+<path d="M200 210 C175 185 190 150 210 175 C230 190 215 210 200 210" fill="#ff8ba5"/>
+</g>
+<circle class="glow" cx="200" cy="180" r="7" fill="#ffe0e8"/>
+</svg>
+<p>Just for you ♥</p>
+</div>
+<script>
+for(let i=0;i<24;i++){
+ const s=document.createElement('span');s.className='spark';s.textContent='✦';
+ s.style.left=Math.random()*100+'vw';s.style.bottom=(-Math.random()*100)+'px';
+ s.style.animationDelay=(Math.random()*5)+'s';
+ s.style.animationDuration=(4+Math.random()*5)+'s';
+ document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
